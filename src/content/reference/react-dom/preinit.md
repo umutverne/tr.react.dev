@@ -4,13 +4,13 @@ title: preinit
 
 <Note>
 
-[React-based frameworks](/learn/creating-a-react-app) frequently handle resource loading for you, so you might not have to call this API yourself. Consult your framework's documentation for details.
+[React tabanlı framework'ler](/learn/creating-a-react-app) kaynak yükleme işlemlerini çoğu zaman sizin yerinize yönetir, bu nedenle bu API'yi kendiniz çağırmanız gerekmeyebilir. Ayrıntılar için framework'ünüzün dokümantasyonuna bakın.
 
 </Note>
 
 <Intro>
 
-`preinit` lets you eagerly fetch and evaluate a stylesheet or external script.
+`preinit`, bir stil dosyasını veya harici bir script'i önceden indirip çalıştırmanızı sağlar.
 
 ```js
 preinit("https://example.com/script.js", {as: "script"});
@@ -22,11 +22,11 @@ preinit("https://example.com/script.js", {as: "script"});
 
 ---
 
-## Reference {/*reference*/}
+## Başvuru dokümanı {/*reference*/}
 
 ### `preinit(href, options)` {/*preinit*/}
 
-To preinit a script or stylesheet, call the `preinit` function from `react-dom`.
+Bir script'i veya stil dosyasını önceden başlatmak için `react-dom` içindeki `preinit` fonksiyonunu çağırın.
 
 ```js
 import { preinit } from 'react-dom';
@@ -38,42 +38,42 @@ function AppRoot() {
 
 ```
 
-[See more examples below.](#usage)
+[Daha fazla örnek için aşağıya bakınız.](#usage)
 
-The `preinit` function provides the browser with a hint that it should start downloading and executing the given resource, which can save time. Scripts that you `preinit` are executed when they finish downloading. Stylesheets that you preinit are inserted into the document, which causes them to go into effect right away.
+`preinit` fonksiyonu, tarayıcıya verilen kaynağı indirip çalıştırmaya başlaması gerektiğine dair bir ipucu verir. Bu da zaman kazandırabilir. `preinit` ile başlattığınız script'ler indirme tamamlandığında çalıştırılır. `preinit` ile başlattığınız stil dosyaları belgeye eklenir ve böylece hemen etkili olur.
 
-#### Parameters {/*parameters*/}
+#### Parametreler {/*parameters*/}
 
-* `href`: a string. The URL of the resource you want to download and execute.
-* `options`: an object. It contains the following properties:
-  *  `as`: a required string. The type of resource. Its possible values are `script` and `style`.
-  * `precedence`: a string. Required with stylesheets. Says where to insert the stylesheet relative to others. Stylesheets with higher precedence can override those with lower precedence. The possible values are `reset`, `low`, `medium`, `high`.
-  *  `crossOrigin`: a string. The [CORS policy](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin) to use. Its possible values are `anonymous` and `use-credentials`.
-  *  `integrity`: a string. A cryptographic hash of the resource, to [verify its authenticity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity).
-  *  `nonce`: a string. A cryptographic [nonce to allow the resource](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce) when using a strict Content Security Policy.
-  *  `fetchPriority`: a string. Suggests a relative priority for fetching the resource. The possible values are `auto` (the default), `high`, and `low`.
+* `href`: bir string. İndirip çalıştırmak istediğiniz kaynağın URL'si.
+* `options`: bir nesne. Aşağıdaki özellikleri içerir:
+  *  `as`: zorunlu bir string. Kaynağın türü. Alabileceği değerler şunlardır: `script` ve `style`.
+  * `precedence`: bir string. Stil dosyalarında zorunludur. Stil dosyasının diğerlerine göre nereye ekleneceğini belirtir. Önceliği yüksek olan stil dosyaları, önceliği düşük olanları geçersiz kılabilir. Alabileceği değerler şunlardır: `reset`, `low`, `medium` ve `high`.
+  *  `crossOrigin`: bir string. Kullanılacak [CORS politikası](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/crossorigin). Alabileceği değerler şunlardır: `anonymous` ve `use-credentials`.
+  *  `integrity`: bir string. Kaynağın [gerçekliğini doğrulamak](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) için kullanılan kriptografik hash.
+  *  `nonce`: bir string. Katı bir Content Security Policy kullanırken [kaynağa izin vermek için](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce) kullanılan kriptografik nonce.
+  *  `fetchPriority`: bir string. Kaynağı indirmek için göreli bir öncelik önerir. Alabileceği değerler şunlardır: `auto` (varsayılan), `high` ve `low`.
 
-#### Returns {/*returns*/}
+#### Dönüş değeri {/*returns*/}
 
-`preinit` returns nothing.
+`preinit` hiçbir şey döndürmez.
 
-#### Caveats {/*caveats*/}
+#### Uyarılar {/*caveats*/}
 
-* Multiple calls to `preinit` with the same `href` have the same effect as a single call.
-* In the browser, you can call `preinit` in any situation: while rendering a component, in an Effect, in an event handler, and so on.
-* In server-side rendering or when rendering Server Components, `preinit` only has an effect if you call it while rendering a component or in an async context originating from rendering a component. Any other calls will be ignored.
+* Aynı `href` ile `preinit`'e yapılan birden çok çağrı, tek bir çağrıyla aynı etkiye sahiptir.
+* Tarayıcıda `preinit`'i her durumda çağırabilirsiniz: bir bileşeni render ederken, bir Effect içinde, bir olay yöneticisinde ve benzeri yerlerde.
+* Sunucu taraflı render sırasında veya Sunucu Bileşenleri render edilirken `preinit` yalnızca bir bileşeni render ederken ya da bir bileşenin render edilmesinden kaynaklanan asenkron bir bağlamda çağırırsanız etki eder. Diğer tüm çağrılar yok sayılır.
 
 ---
 
-## Usage {/*usage*/}
+## Kullanım {/*usage*/}
 
-### Preiniting when rendering {/*preiniting-when-rendering*/}
+### Render sırasında önceden başlatma {/*preiniting-when-rendering*/}
 
-Call `preinit` when rendering a component if you know that it or its children will use a specific resource, and you're OK with the resource being evaluated and thereby taking effect immediately upon being downloaded.
+Bir bileşenin ya da alt elemanlarının belirli bir kaynağı kullanacağını biliyorsanız ve kaynağın indirilir indirilmez çalıştırılıp hemen etkili olmasında sakınca yoksa, o bileşeni render ederken `preinit`'i çağırın.
 
-<Recipes titleText="Examples of preiniting">
+<Recipes titleText="Önceden başlatma örnekleri">
 
-#### Preiniting an external script {/*preiniting-an-external-script*/}
+#### Harici bir script'i önceden başlatma {/*preiniting-an-external-script*/}
 
 ```js
 import { preinit } from 'react-dom';
@@ -84,11 +84,11 @@ function AppRoot() {
 }
 ```
 
-If you want the browser to download the script but not to execute it right away, use [`preload`](/reference/react-dom/preload) instead. If you want to load an ESM module, use [`preinitModule`](/reference/react-dom/preinitModule).
+Tarayıcının script'i indirmesini ama hemen çalıştırmamasını istiyorsanız, bunun yerine [`preload`](/reference/react-dom/preload) kullanın. Bir ESM modülü yüklemek istiyorsanız [`preinitModule`](/reference/react-dom/preinitModule) kullanın.
 
 <Solution />
 
-#### Preiniting a stylesheet {/*preiniting-a-stylesheet*/}
+#### Bir stil dosyasını önceden başlatma {/*preiniting-a-stylesheet*/}
 
 ```js
 import { preinit } from 'react-dom';
@@ -99,17 +99,17 @@ function AppRoot() {
 }
 ```
 
-The `precedence` option, which is required, lets you control the order of stylesheets within the document. Stylesheets with higher precedence can overrule those with lower precedence.
+Zorunlu olan `precedence` seçeneği, stil dosyalarının belge içindeki sırasını kontrol etmenizi sağlar. Önceliği yüksek olan stil dosyaları, önceliği düşük olanları geçersiz kılabilir.
 
-If you want to download the stylesheet but not to insert it into the document right away, use [`preload`](/reference/react-dom/preload) instead.
+Stil dosyasını indirmek ama belgeye hemen eklememek istiyorsanız, bunun yerine [`preload`](/reference/react-dom/preload) kullanın.
 
 <Solution />
 
 </Recipes>
 
-### Preiniting in an event handler {/*preiniting-in-an-event-handler*/}
+### Bir olay yöneticisinde önceden başlatma {/*preiniting-in-an-event-handler*/}
 
-Call `preinit` in an event handler before transitioning to a page or state where external resources will be needed. This gets the process started earlier than if you call it during the rendering of the new page or state.
+Harici kaynaklara ihtiyaç duyulacak bir sayfaya veya state'e geçmeden önce, bir olay yöneticisinde `preinit`'i çağırın. Böylece işlem, yeni sayfa veya state render edilirken çağırmanıza kıyasla daha erken başlar.
 
 ```js
 import { preinit } from 'react-dom';
